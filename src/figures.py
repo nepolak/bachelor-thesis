@@ -121,7 +121,7 @@ def plot_clustermap(parent_fig: Figure, df: np.ndarray, vmin: float):
 
 
 
-def create_clustermap_histo_panel(out_name: str, matrix: np.ndarray, vmin: float):
+def create_clustermap_histo_panel(out_name: str, matrix: np.ndarray, vmin: float, bins=128):
     histo_fig: Figure | None = None
 
     fig = plt.figure(figsize=(10, 11.5), layout='constrained')
@@ -138,7 +138,7 @@ def create_clustermap_histo_panel(out_name: str, matrix: np.ndarray, vmin: float
         histo_fig = plt.figure(figsize=(10, 10), layout='constrained')
         histo_fig.set_dpi(300)
 
-        plot_histo(histo_fig.add_subplot(), matrix[np.triu_indices(matrix.shape[0], k=1)], 128)
+        plot_histo(histo_fig.add_subplot(), matrix[np.triu_indices(matrix.shape[0], k=1)], bin_count=bins)
 
         histo_fig.savefig(Path(histo_path))
 
